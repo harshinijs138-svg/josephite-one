@@ -1,0 +1,23 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 248 247 243; --surface: 255 255 255; --elevated: 255 255 255;
+  --ink: 16 28 53; --muted: 100 116 139; --line: 16 28 53;
+  --accent: 65 105 225; --accent-soft: 65 105 225;
+}
+.dark {
+  --bg: 12 18 32; --surface: 20 30 48; --elevated: 27 41 64;
+  --ink: 255 255 255; --muted: 148 163 184; --line: 255 255 255;
+  --accent: 96 133 240; --accent-soft: 65 105 225;
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  h1, h2, h3 { font-family: 'Plus Jakarta Sans Variable', 'Inter Variable', sans-serif; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
